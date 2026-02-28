@@ -1,0 +1,32 @@
+{
+  "tasks": [
+    {
+      "task_id": "extract_data",
+      "class_ref": {
+        "class_name": "SnowflakeOperator",
+        "module_path": "airflow.providers.snowflake.operators.snowflake"
+      },
+      "downstream_task_ids": ["transform_data"],
+      "upstream_task_ids": []
+    },
+    {
+      "task_id": "transform_data",
+      "class_ref": {
+        "class_name": "SnowflakeOperator",
+        "module_path": "airflow.providers.snowflake.operators.snowflake"
+      },
+      "downstream_task_ids": ["load_dimensions"],
+      "upstream_task_ids": ["extract_data"]
+    },
+    {
+      "task_id": "load_dimensions",
+      "class_ref": {
+        "class_name": "SnowflakeOperator",
+        "module_path": "airflow.providers.snowflake.operators.snowflake"
+      },
+      "downstream_task_ids": [],
+      "upstream_task_ids": ["transform_data"]
+    }
+  ],
+  "total_entries": 3
+}

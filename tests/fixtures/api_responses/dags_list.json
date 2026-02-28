@@ -1,0 +1,19 @@
+{
+  "dags": [
+    {
+      "dag_id": "simple_etl",
+      "fileloc": "/opt/airflow/dags/simple_etl.py",
+      "is_active": true,
+      "is_paused": false,
+      "description": "Simple ETL pipeline"
+    },
+    {
+      "dag_id": "multi_table_dag",
+      "fileloc": "/opt/airflow/dags/multi_table_dag.py",
+      "is_active": true,
+      "is_paused": false,
+      "description": "Multi-table pipeline"
+    }
+  ],
+  "total_entries": 2
+}

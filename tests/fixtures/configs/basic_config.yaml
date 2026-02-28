@@ -1,0 +1,19 @@
+defaults:
+  lookback_days: 30
+  row_count_tolerance: 0.15
+  null_tolerance: 0.05
+  freshness_tolerance: 1.5
+  schema_strict: true
+  check_backend: native
+  failure_behavior: block
+
+connections:
+  airflow_api_url: "https://example.astronomer.io"
+  airflow_api_token_env: "AIRFLOW_API_TOKEN"
+  astro_api_token_env: "ASTRO_API_TOKEN"
+
+overrides:
+  - dataset: "warehouse.sales_fact"
+    row_count_tolerance: 0.25
+  - dataset: "warehouse.dim_*"
+    null_tolerance: 0.01

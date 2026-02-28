@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DQ Agent Configuration",
+  "description": "Configuration schema for the Data Quality Agent",
+  "type": "object",
+  "properties": {
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "lookback_days": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 30,
+          "description": "Number of days to look back for historical data"
+        },
+        "row_count_tolerance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.15,
+          "description": "Fractional tolerance for row count bounds (+/- from mean)"
+        },
+        "null_tolerance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.05,
+          "description": "Margin above observed max null rate"
+        },
+        "freshness_tolerance": {
+          "type": "number",
+          "minimum": 1,
+          "default": 1.5,
+          "description": "Multiplier on mean interval for freshness threshold"
+        },
+        "schema_strict": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to enforce strict schema checks"
+        },
+        "check_backend": {
+          "type": "string",
+          "enum": ["native", "great_expectations"],
+          "default": "native"
+        },
+        "failure_behavior": {
+          "type": "string",
+          "enum": ["block", "warn"],
+          "default": "block"
+        },
+        "enabled_checks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["row_count", "null_check", "schema_drift", "freshness"]
+          },
+          "default": ["row_count", "null_check", "schema_drift", "freshness"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "connections": {
+      "type": "object",
+      "properties": {
+        "airflow_api_url": { "type": "string", "format": "uri" },
+        "airflow_api_token_env": { "type": "string", "default": "AIRFLOW_API_TOKEN" },
+        "astro_api_token_env": { "type": "string", "default": "ASTRO_API_TOKEN" },
+        "openlineage_url": { "type": "string", "format": "uri" },
+        "openlineage_token_env": { "type": "string", "default": "OPENLINEAGE_API_TOKEN" },
+        "warehouse_conn_id": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dataset"],
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "description": "Dataset name or glob pattern (e.g. 'warehouse.dim_*')"
+          },
+          "row_count_tolerance": { "type": "number", "minimum": 0, "maximum": 1 },
+          "null_tolerance": { "type": "number", "minimum": 0, "maximum": 1 },
+          "freshness_tolerance": { "type": "number", "minimum": 1 },
+          "schema_strict": { "type": "boolean" },
+          "check_backend": { "type": "string", "enum": ["native", "great_expectations"] },
+          "failure_behavior": { "type": "string", "enum": ["block", "warn"] },
+          "enabled_checks": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "project_path": { "type": "string" },
+    "dags_path": { "type": "string", "default": "dags" }
+  },
+  "additionalProperties": false
+}
